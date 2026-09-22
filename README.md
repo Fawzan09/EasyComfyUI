@@ -7,7 +7,7 @@ experience required. Just click ▶️ on each cell in order.
 ---
 
 ## 🆕 What's New
-
+**V4** : https://buymeacoffee.com/fawzan/easycomfyui-v4-faster-smoother-beginner-friendly-non-tech-users
 - **Faster setup** — models and add-ons install and restore much quicker
   than before.
 - **Two links every time** — you now get both a Cloudflare and a
