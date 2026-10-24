@@ -1,12 +1,29 @@
-# 🎨 EasyComfyUI — ComfyUI on Google Colab (No Coding Needed)
+# 🎨 EasyComfyUI — ComfyUI on Google Colab & Kaggle (No Coding Needed)
 
-A simple, ready-to-run Google Colab notebook for running **ComfyUI**
-(Stable Diffusion / FLUX image generation) on a free Colab GPU — no coding
+A simple, ready-to-run notebook for running **ComfyUI**
+(Stable Diffusion / FLUX image generation) on a free GPU — no coding
 experience required. Just click ▶️ on each cell in order.
+
+**Two versions in one package:** the original **Google Colab** notebook, and a
+new **Kaggle** notebook — see the [Kaggle guide](#kaggle-guide) below.
 
 ---
 
 ## 🆕 What's New
+**V5** : Kaggle version + more reliable downloads
+- **Now on Kaggle too** — a second notebook built for Kaggle's free GPU
+  (T4 ×2). Full walkthrough: [Kaggle guide](#kaggle-guide).
+- **One Settings cell (Kaggle)** — type your links after a colon, no quotes and
+  no code. Mistakes are explained in plain words instead of crashing.
+- **Keep your add-ons & workflows (Kaggle)** — optional auto-save with Kaggle's
+  Persistence, so they're back next session.
+- **📦 Zip my images (Kaggle)** — one cell packs all your images into a single
+  zip you can download, and a **🧹 cell** deletes the zip again afterwards.
+- **More forgiving download boxes (both notebooks)** — separate links with
+  commas, spaces or new lines; a download that got cut off is resumed instead
+  of being mistaken for a finished file; and if some links fail you get a clear
+  list at the end.
+
 **V4** : https://buymeacoffee.com/fawzan/easycomfyui-v4-faster-smoother-beginner-friendly-non-tech-users
 - **Faster setup** — models and add-ons install and restore much quicker
   than before.
@@ -125,7 +142,7 @@ and updated. If you'd like to support future updates even further:
 
 ---
 
-## 📋 What You Need
+## 📋 What You Need (Colab)
 
 - A Google account (for Google Colab and Google Drive)
 - A free Google Colab session with a GPU (Colab assigns this automatically)
@@ -155,7 +172,7 @@ works. If you need longer, uninterrupted sessions, consider Colab Pro.
 
 ---
 
-## 🚀 How to Use — Step by Step
+## 🚀 How to Use — Step by Step (Colab)
 
 ### Step 1: Setup
 Click ▶️ on the **Step 1: Setup** cell. It will:
@@ -325,6 +342,7 @@ was saving). Fix it like this:
 
 ---
 
+<a id="cloudflare-troubleshooting"></a>
 ## 🌐 Troubleshooting: Cloudflare Link Not Opening
 
 Sometimes the Cloudflare link shows a browser error like:
@@ -373,6 +391,390 @@ the **Localtunnel link** printed alongside it instead:
 
 ---
 
+<a id="kaggle-guide"></a>
+## 🟦 EasyComfyUI on Kaggle — Detailed Guide
+
+Prefer Kaggle over Colab? This package also includes a **Kaggle version** of the
+notebook (the file whose name ends with `_Kaggle.ipynb`). It does the same job —
+runs **ComfyUI** on a free GPU — but it is set up the Kaggle way: a single
+**⚙️ Settings** cell where you type your links, then a few "press ▶ and wait" steps
+with the code hidden.
+
+**Jump to:**
+[Colab or Kaggle?](#kg-which) ·
+[Before you start](#kg-start) ·
+[Set up the notebook](#kg-setup) ·
+[How to run a cell](#kg-run) ·
+[Step by step](#kg-steps) ·
+[Keeping your stuff](#kg-keep) ·
+[Where everything is saved](#kg-folders) ·
+[**Kaggle's rules & limits**](#kg-rules) ·
+[Troubleshooting](#kg-trouble) ·
+[Kaggle FAQ](#kg-faq)
+
+> **Important:** use the **Kaggle file on Kaggle** and the **Colab file on Colab**.
+> They are not interchangeable (the Colab one expects Google Drive, the Kaggle one
+> does not use it).
+
+---
+
+<a id="kg-which"></a>
+### 1️⃣ Colab or Kaggle — which one should I use?
+
+| | **Google Colab** | **Kaggle** |
+|---|---|---|
+| Free GPU | A T4 *when available* (not guaranteed) | **T4 ×2** or P100 (you pick; T4 ×2 recommended) |
+| Weekly allowance | No fixed number — Google decides | Roughly **30 GPU hours per week** (a visible quota; can change) |
+| Longest session | About 12 hours | About 12 hours |
+| Where your stuff is saved | Your Google Drive | Kaggle's own folders (no Google Drive) |
+| How you run it | Colab forms with checkboxes | A **⚙️ Settings** cell + hidden step cells |
+| Account | Google account | Kaggle account (**phone verification needed**) |
+
+*Numbers are approximate and Kaggle/Google can change them at any time — check your
+own account for the exact quota.*
+
+**Simple rule of thumb:** if Colab didn't give you a GPU today, or you ran out of
+Colab time, Kaggle is a good second option. If you want everything to land
+automatically in Google Drive, stay with Colab.
+
+---
+
+<a id="kg-start"></a>
+### 2️⃣ Before you start
+
+You need:
+- A free **Kaggle account** (kaggle.com).
+- Your **phone number verified** on that account. Kaggle asks for this before it lets
+  you turn on a **GPU** and **Internet** for a notebook.
+- That's it. Hugging Face / Civitai / ngrok keys are **optional** (only for gated
+  models, Civitai downloads, or a third link).
+
+> ⚠️ Please also read [Kaggle's rules & limits](#kg-rules) below — they are Kaggle's
+> rules, not ours, and they matter.
+
+---
+
+<a id="kg-setup"></a>
+### 3️⃣ Set up the notebook (one time)
+
+**A. Import it**
+1. Log in to Kaggle → click **Create → New Notebook**.
+2. In the notebook, open the **File** menu → **Import Notebook** and upload the
+   `…_Kaggle.ipynb` file. (Menu names can look slightly different as Kaggle updates
+   its editor.)
+
+**B. Turn on the right options** — in the right-hand panel / **Settings** menu:
+
+| Option | Set it to | Why |
+|---|---|---|
+| **Internet** | **On** | Without it nothing can be downloaded. If Kaggle won't let you, verify your phone number first. |
+| **Accelerator** | **GPU T4 ×2** | Gives you a GPU. Avoid *P100* — newer PyTorch builds may not support it. ComfyUI uses one GPU at a time; that's normal. |
+| **Persistence** | **Files only** *(optional but recommended)* | Lets your add-ons / workflows / settings survive to the next session. See [Keeping your stuff](#kg-keep). Turn it on **before** your session ends. |
+
+**C. (Optional) Save your keys as Secrets** — *Add-ons → Secrets*:
+add any of these, and make sure each one is **attached** to the notebook:
+
+| Secret name | When you need it |
+|---|---|
+| `HF_TOKEN` | Only for gated Hugging Face models |
+| `CIVITAI_TOKEN` | Only for Civitai downloads (Step 2b) |
+| `NGROK_TOKEN` | Only if you want a third (ngrok) link |
+
+Secrets are safer than typing keys into the Settings cell — a key typed into a cell
+travels with the notebook if you ever share it.
+
+---
+
+<a id="kg-run"></a>
+### 4️⃣ How to run a cell (the code is hidden on purpose)
+
+The step cells show only a title — you don't need to read the code.
+
+1. **Click the cell** to select it.
+2. Press **▶ Run** in the top toolbar (or **Shift + Enter**).
+3. Wait until it finishes (the ✅ message appears) before running the next one.
+
+The very first cell you run starts the session — the toolbar shows
+*"Draft Session off (run a cell to start)"* until then, so give it a minute.
+
+Good to know:
+- Run the cells **one at a time, in order**.
+- **Do not** use *Run All* or *Save Version → Save & Run All*. Step 3 keeps ComfyUI
+  running on purpose, so it would never finish.
+- Want to peek at the code? Click the small arrow icon next to a cell's title to
+  expand it.
+- If a cell's own little ▶ button doesn't show up, just select the cell and use the
+  toolbar ▶ or Shift + Enter.
+
+---
+
+<a id="kg-steps"></a>
+### 5️⃣ Step by step
+
+#### ⚙️ Settings cell — type your choices (run this first)
+
+This is the only cell you edit. Everything is written as **`name: value`** —
+**no quotes needed**. Leave a line empty to skip it. Lines starting with `#` are
+notes.
+
+```
+checkpoint_links:
+unet_links: https://huggingface.co/black-forest-labs/FLUX.2-klein-9b-fp8/resolve/main/flux-2-klein-9b-fp8.safetensors
+vae_links: https://huggingface.co/Comfy-Org/flux2-dev/resolve/main/split_files/vae/flux2-vae.safetensors
+clip_links: https://huggingface.co/Comfy-Org/vae-text-encorder-for-flux-klein-9b/resolve/main/split_files/text_encoders/qwen_3_8b_fp8mixed.safetensors
+lora_links:
+```
+
+The three links above are the same recommended **FLUX.2 [klein] 9B** setup from the
+Colab guide. Kaggle's T4 is the same GPU type as free Colab's (16 GB each), so it is
+a good place to start — but, as with any model, if it runs out of memory, pick a
+smaller or quantized (FP8 / GGUF) one.
+
+Tips for the Settings cell:
+- **Several links in one box?** Separate them with a comma, a space, or put each on
+  its own line — all of these work. A box can also appear twice; both are kept.
+- Names aren't picky about capital letters (`LoRA_Links:` works too).
+- If you make a typo, the cell tells you, e.g. *"⚠️ Didn't understand this line … did
+  you mean 'lora_links'?"* — everything else still gets applied.
+- After you press ▶ you should see **✅ Settings saved** and a short summary
+  (e.g. *"lora_links: 2 link(s)"*). With no links at all it says that's fine.
+- Changed your mind later? Edit the cell and **run it again** before the step that
+  uses the new value.
+
+All the options in this cell:
+
+| Setting | What it does |
+|---|---|
+| `check_for_updates` | `yes` = also update ComfyUI and your add-ons in Step 1. `no` = faster (default). |
+| `*_links` (Step 2 boxes) | Direct download links: checkpoints, UNET, VAE, CLIP, LoRAs, ControlNet, upscale models, embeddings, CLIP Vision, and GitHub links for custom nodes. |
+| `huggingface_token` | Only for gated Hugging Face models (or use the `HF_TOKEN` Secret). |
+| `civitai_*_links` | Step 2b: checkpoints, LoRAs, embeddings, ControlNets, VAEs, upscalers, hypernetworks from Civitai. |
+| `civitai_token_manual` | Your Civitai key (safer: the `CIVITAI_TOKEN` Secret). |
+| `gpu_memory_profile` | `Low VRAM` (use this on Kaggle) or `High VRAM`. |
+| `show_live_preview` | `yes` / `no` — live preview while an image generates. |
+| `also_try_ngrok` / `ngrok_token_manual` | Optional third link (needs an ngrok token / Secret). |
+| `keep_between_sessions` | `yes` = auto-save add-ons, workflows and ComfyUI settings (needs Persistence). See [Keeping your stuff](#kg-keep). |
+
+#### 🧩 Step 1: Setup
+Select the cell and run it. It checks your GPU, downloads ComfyUI and everything it
+needs, and restores anything you saved in an earlier session. You should see a line
+like **`🖥️ GPU: Tesla T4`** and, at the end:
+
+```
+✅ Setup complete! Continue to Step 2 (download models) or Step 3 (launch).
+```
+
+Take a look at any ⚠️ lines:
+- **"Internet is OFF…"** → turn Internet on in Settings and run Step 1 again.
+- **"No GPU found…"** → set the Accelerator to **GPU T4 ×2**, then run Step 1 again.
+- **A P100 warning** → switch to T4 ×2 if ComfyUI won't start.
+- A few "had trouble installing" lines for an optional extra are usually harmless —
+  only worry if ComfyUI later fails to start.
+
+#### ⬇️ Step 2: Download Models
+Downloads whatever links you put in the Settings cell. Already-downloaded files are
+skipped. When it's done you'll see **✅ Step 2 finished**. Things to know:
+- **Nothing entered?** It simply says no links were entered — that's fine.
+- If some links fail you get a list at the end: *"⚠️ N item(s) did not finish"*.
+  Fix those links and run the step again — finished files are skipped, and a download
+  that was cut off is resumed.
+- A **Civitai link** pasted into the wrong box is skipped with a hint — put Civitai
+  links in the Civitai boxes (Step 2b) so they get the right file name.
+- Text that isn't a web link is skipped with *"Not a web link"*.
+
+#### ⬇️ Step 2b: Download from Civitai (optional)
+Same idea, for the `civitai_*_links` boxes. You need a Civitai API key
+(civitai.com → Account Settings → API Keys) saved as the **`CIVITAI_TOKEN` Secret**.
+Skip it if you left those boxes empty.
+
+#### 🚀 Step 3: Launch ComfyUI
+Run it and wait. It keeps running — **that is normal**. After ComfyUI starts you'll
+see your links:
+
+```
+✅ Cloudflare link:   https://xxxxx.trycloudflare.com
+✅ Localtunnel link:  https://xxxxx.loca.lt
+```
+
+Open the **Cloudflare link** first. If it shows a DNS/connection error, use the same
+tricks as in the Colab guide ([Cloudflare link not opening](#cloudflare-troubleshooting)),
+or try the **Localtunnel link** (it shows a one-time "Tunnel Password" page — click
+through it). If one of the tunnel tools can't start, you still get the others.
+Keep the Kaggle tab open while you work.
+
+It also prints where your images are going (see [Where everything is saved](#kg-folders)).
+
+#### 💾 Save your add-ons (optional)
+If you are **not** using `keep_between_sessions`, run this cell before you leave to
+save your add-ons and workflows into two small `.tar` files. With
+`keep_between_sessions: yes` this happens automatically whenever something changes.
+
+#### 📦 Zip my images (near the bottom)
+Run it any time to pack **all your images into one zip** — the easiest way to
+download a whole batch.
+1. Run the cell. It prints **✅ Done** and the zip's size.
+2. In the right-hand panel open **Output → /kaggle/working** (click the refresh icon
+   if the file isn't listed yet).
+3. Find **`EasyComfyUI_images.zip`** → **⋮ → Download**.
+
+Running it again replaces the zip with a fresh one. There is also a quick download link
+under the message, but it doesn't work for everyone — the Output panel always does.
+
+#### 🧹 Delete the zip (the very last cell)
+The Output panel lets you **download** the zip, but not delete it. Once you have
+downloaded it, free the space again in one of two ways:
+- **Easiest:** run the **🧹 Delete the zip** cell. It removes only the zip — your images
+  are not touched — and prints how much space it freed.
+- **Or use the Console:** open Kaggle's **Console** and type this command:
+  ```
+  rm /kaggle/working/EasyComfyUI_images.zip
+  ```
+
+If you use Persistence this matters more, because `/kaggle/working` is kept for your
+next session. You can zip again any time — just run the 📦 cell again.
+
+#### ⏻ When you're done: stop the session
+Closing the browser tab does **not** necessarily stop the session, and a running
+session keeps using your weekly GPU quota. Kaggle's own tips page says an idle session
+can stay alive for up to about an hour. Click the **⏻ power icon** in the toolbar (or
+the session options) to stop it.
+
+---
+
+<a id="kg-keep"></a>
+### 6️⃣ Keeping your stuff between sessions
+
+Kaggle wipes the session when it ends. There are two ways to keep what matters:
+
+**Option A — Kaggle Persistence (simplest, recommended)**
+1. In the right-hand panel: **Notebook options → Persistence → Files only**.
+   *Do this before your session ends — it can't save what is already gone.*
+2. In the ⚙️ Settings cell write **`keep_between_sessions: yes`** and run it.
+3. Work as usual. While ComfyUI runs, your add-ons, workflows and ComfyUI settings
+   are saved automatically whenever they change (it checks every few minutes).
+4. Next session: run Settings → Step 1 and they come back on their own. (Python
+   packages aren't kept by Kaggle, so Step 1 re-installs what your add-ons need.)
+
+**Option B — Manual**
+Run the **Save** cell, download the two `.tar` files from `/kaggle/working/EasyComfyUI`,
+upload them once as a **private Kaggle Dataset**, and attach that Dataset to the
+notebook next time. Step 1 finds them automatically.
+
+| | `keep_between_sessions: no` (default) | `keep_between_sessions: yes` + Persistence |
+|---|---|---|
+| Add-ons (custom nodes) | Lost unless you use the Save cell | ✅ Saved automatically |
+| Workflows & ComfyUI settings | Lost unless you use the Save cell | ✅ Saved automatically |
+| **Images** | In `/kaggle/working/EasyComfyUI/output` — download them | ❌ **Not kept** (temporary folder) — download them |
+| **Models** | Downloaded again in Step 2 each session | Downloaded again in Step 2 each session |
+
+Why aren't images kept in `yes` mode? Kaggle's saved folder is limited (about 20 GB, and
+there is also a limit on how many files it can hold), so only the small, important
+things are saved.
+Use the **📦 Zip my images** cell (or ComfyUI's own download button) before you leave.
+
+---
+
+<a id="kg-folders"></a>
+### 7️⃣ Where everything is saved
+
+| Folder | What's in it |
+|---|---|
+| `/kaggle/temp/ComfyUI` | ComfyUI itself and your **models** — fast, but **wiped when the session ends** |
+| `/kaggle/working/EasyComfyUI/` | Your save folder: `saved_custom_nodes.tar`, `saved_user_data.tar`, and (in `no` mode) the `output/` images folder |
+| `/kaggle/temp/EasyComfyUI_output` | Images when `keep_between_sessions` is `yes` (temporary) |
+| `/kaggle/working/EasyComfyUI_images.zip` | The zip made by the 📦 cell (delete it with the 🧹 cell when you're done) |
+
+Only `/kaggle/working` shows up in the right-hand **Output** panel and is carried over
+by Persistence. Models stay in the temporary folder on purpose — they are huge and
+would quickly fill Kaggle's saved folder.
+
+---
+
+<a id="kg-rules"></a>
+### ⚠️ Kaggle's rules & limits — please read
+
+Kaggle is a free platform built for **data science and machine learning**. Its rules
+apply to **your Kaggle account**, separately from this notebook's license, so please
+read them yourself (they can change): **kaggle.com/terms** and **kaggle.com/aup**.
+
+In plain words, as of when this guide was written:
+- Kaggle's **Terms of Use** say the services are for your own **internal, personal,
+  non-commercial use**, not for the benefit of third parties. If you plan to use your
+  images commercially, check the terms first.
+- Kaggle's **Acceptable Use Policy** lists "activity unrelated to ML data science"
+  among the ways of abusing its resources. Running an image-generation interface can
+  be seen as outside that, and Kaggle may restrict or close an account. Plenty of
+  people run ComfyUI on Kaggle and several ComfyUI guides recommend it, but there is
+  **no guarantee** — use it **at your own risk**, with your own account, and don't
+  rely on that one account for anything important.
+- **Limits** (approximate, they change): around **30 GPU hours per week** and about
+  **12 hours per session**. When your weekly quota runs out, GPU sessions stop until
+  it resets.
+- **Never share a notebook with keys typed into it.** Use Secrets, and remove any
+  keys before sharing or making a notebook public.
+
+---
+
+<a id="kg-trouble"></a>
+### 🛠️ Troubleshooting on Kaggle
+
+| What you see | What to do |
+|---|---|
+| **"Internet is OFF…"** | Settings → **Internet → On** (you may need to verify your phone). Then run Step 1 again. |
+| **"No GPU found…"** | Settings → **Accelerator → GPU T4 ×2**, then run Step 1 again. |
+| **P100 warning, or ComfyUI won't start on a P100** | Switch to **T4 ×2**. |
+| **A cell has no ▶ button** | Select the cell, then use the toolbar **▶ Run** or **Shift + Enter**. |
+| **Settings cell: "⚠️ Didn't understand this line"** | Check the line looks like `name: value`; the message suggests the right name if you made a typo. |
+| **Step 2: "did not finish" list** | Those links failed — check they are direct download links, then run Step 2 again (finished files are skipped). |
+| **"Civitai link skipped"** | Move that link to a Civitai box and use Step 2b. |
+| **Out-of-memory error / ComfyUI crashes on a model** | Use a smaller or quantized (FP8 / GGUF) model, keep `gpu_memory_profile: Low VRAM`. |
+| **Link won't open (DNS error)** | See [Cloudflare link not opening](#cloudflare-troubleshooting), or use the Localtunnel link. Make sure Step 3 is still running. |
+| **"Couldn't start the Cloudflare tunnel"** | The other links still work — use the Localtunnel link. |
+| **Zip isn't in the Output panel** | Click the refresh icon in the Output panel; make sure the cell printed ✅ Done. |
+| **I can't delete the zip in the Output panel** | That's expected — run the **🧹 Delete the zip** cell, or type `rm /kaggle/working/EasyComfyUI_images.zip` in the Console. |
+| **My add-ons / workflows didn't come back** | Persistence must be **Files only** *before* the session ended; `keep_between_sessions` must be `yes`; run the Settings cell, then Step 1. Look in `/kaggle/working/EasyComfyUI` for `saved_custom_nodes.tar` / `saved_user_data.tar`. |
+| **My images are gone** | In `keep_between_sessions: yes` mode images aren't kept — download them (or zip them) before the session ends. |
+| **Session stopped / no GPU left** | Your weekly GPU quota may be used up — check it in your Kaggle account and try again after it resets. |
+| **Something that worked suddenly fails after a Kaggle update** | Some ComfyUI-on-Kaggle guides suggest *Settings → Environment → Pin to original environment*. Try it, then run Step 1 again. |
+| **Anything else** | Scroll up in the Step 3 output to the first red `[ERROR]` / `Traceback` line — it usually shows the real cause — and send it to support. |
+
+---
+
+<a id="kg-faq"></a>
+### ❓ Kaggle FAQ
+
+**Do I need Google Drive on Kaggle?**
+No. The Kaggle version doesn't use Google Drive at all.
+
+**Can I use the Colab notebook on Kaggle (or the other way round)?**
+No — use the Kaggle file on Kaggle and the Colab file on Colab.
+
+**Why "T4 ×2" if ComfyUI only uses one GPU?**
+It's just the option Kaggle offers: two separate 16 GB GPUs. ComfyUI runs on the first
+one, which is plenty for the recommended setup.
+
+**How long can I run it?**
+Roughly up to 12 hours per session and about 30 GPU hours per week. Both numbers are
+set by Kaggle and can change.
+
+**Can I use any model?**
+Yes, anything ComfyUI supports — as long as it fits in one T4's 16 GB of memory.
+Same advice as the Colab guide: choose smaller or FP8 / GGUF versions if needed.
+
+**Are my keys safe?**
+Save them as Kaggle **Secrets**. If you ever type a key into the Settings cell, remove
+it before sharing the notebook.
+
+**How do I delete the zip after downloading it?**
+Run the **🧹 Delete the zip** cell, or type `rm /kaggle/working/EasyComfyUI_images.zip` in
+Kaggle's Console. (The Output panel only offers *Download*.)
+
+**Is it OK to use for commercial work?**
+That depends on Kaggle's terms for your account — see
+[Kaggle's rules & limits](#kg-rules) and check them yourself.
+
+---
+
 ## 📚 Prompting Tips for FLUX Models
 
 Black Forest Labs (the creators of FLUX) publish an official prompting
@@ -394,8 +796,9 @@ A few quick rules from their guide worth remembering:
 ## ❓ Frequently Asked Questions
 
 **Q: My generated images — where do they go?**
-A: Straight to your Google Drive, in a folder called `EasyComfyUI/output`.
-They are not deleted when your Colab session ends.
+A: **On Colab:** straight to your Google Drive, in a folder called `EasyComfyUI/output`.
+They are not deleted when your Colab session ends. **On Kaggle:** see
+[Where everything is saved](#kg-folders) in the Kaggle guide.
 
 **Q: I closed the tab without running Step 4 — did I lose my custom nodes?**
 A: Yes, anything installed that session that wasn't backed up via Step 4
@@ -419,6 +822,10 @@ reach out for support.
 This notebook is provided for personal and commercial use as licensed to
 you at the time of purchase/download. Please do not redistribute the
 notebook file itself without permission.
+
+This license covers the notebook only. Google Colab and Kaggle each have their
+own terms of use for your account there — please read them (for Kaggle, see
+[Kaggle's rules & limits](#kg-rules)).
 
 ---
 
